@@ -9,9 +9,9 @@ import org.lwjgl.glfw.GLFW;
 
 public final class KazinakVisualClient implements ClientModInitializer {
     private static KeyBinding openMenu;
-
     @Override
-    public void onInitializeClient() {\n        ModuleConfig.load();
+    public void onInitializeClient() {
+        ModuleConfig.load();
         openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.kazinakvisual.open_menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
                 KeyBinding.Category.MISC));
