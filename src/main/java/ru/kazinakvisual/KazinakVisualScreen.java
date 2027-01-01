@@ -52,9 +52,16 @@ public final class KazinakVisualScreen extends Screen {
         };
     }
 
+    // Do not invoke Minecraft's blurred screen background: it can be requested
+    // twice in the same frame by the screen render pipeline on 1.21.11.
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+        // Background is drawn once in render() without the blur pipeline.
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        context.fill(0, 0, width, height, 0x99000000);
         panelX = (width - panelW) / 2; panelY = (height - panelH) / 2;
         context.fill(panelX, panelY, panelX + panelW, panelY + panelH, PANEL);
         context.fill(panelX, panelY, panelX + panelW, panelY + 38, PANEL_ALT);
