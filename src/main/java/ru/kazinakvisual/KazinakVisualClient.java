@@ -9,12 +9,17 @@ import org.lwjgl.glfw.GLFW;
 
 public final class KazinakVisualClient implements ClientModInitializer {
     private static KeyBinding openMenu;
+
     @Override
     public void onInitializeClient() {
         ModuleConfig.load();
+        KazinakVisualHud.register();
         openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.kazinakvisual.open_menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.MISC));
+                "key.kazinakvisual.open_menu",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                KeyBinding.Category.MISC
+        ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new KazinakVisualScreen());
