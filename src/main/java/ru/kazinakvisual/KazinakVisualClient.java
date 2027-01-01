@@ -14,7 +14,7 @@ public final class KazinakVisualClient implements ClientModInitializer {
     public void onInitializeClient() {
         openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.kazinakvisual.open_menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.kazinakvisual.main"));
+                KeyBinding.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new KazinakVisualScreen());
