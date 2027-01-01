@@ -88,11 +88,20 @@ public final class KazinakVisualScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
         double x = click.x(), y = click.y();
         if (click.button() == 1 && x >= px + 140 && x <= px + 310) {
-            int index = (int) ((y - (py + 58)) / 27.0);
-            if (index >= 0 && index < shown.size() && index < 9) {
-                selected = shown.get(index);
-                if (client != null) client.setScreen(new ModuleSettingsScreen(this, selected));
-                return true;
+            int firstRowY = py + 58;
+            int relativeY = (int) y - firstRowY;
+            if (relativeY >= 0) {
+                int index = relativeY / 27;
+                int rowOffset = relativeY % 27;
+                boolean insideVisibleRow = rowOffset < 22;
+                boolean rowIsVisible = index < shown.size() && index < 9;
+                if (insideVisibleRow && rowIsVisible) {
+                    selected = shown.get(index);
+                    if (client != null) {
+                        client.setScreen(new ModuleSettingsScreen(this, selected));
+                    }
+                    return true;
+                }
             }
         }
         return super.mouseClicked(click, doubled);
